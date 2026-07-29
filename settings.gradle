@@ -1,1 +1,4 @@
 rootProject.name = 'flink_abuse_detection'
+
+include 'session-common'
+include 'abuse-users-detection'

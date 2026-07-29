@@ -1,0 +1,4 @@
+dependencies {
+    compileOnly "org.apache.flink:flink-java:${rootProject.flinkVersion}"
+    compileOnly "org.apache.flink:flink-streaming-java:${rootProject.flinkVersion}"
+}

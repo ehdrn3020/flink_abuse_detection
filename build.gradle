@@ -1,20 +1,27 @@
 plugins {
-    id 'java'
+    id 'java' apply false
+    id 'com.gradleup.shadow' version '8.3.6' apply false
 }
 
-group = 'org.main'
-version = '1.0-SNAPSHOT'
-
-repositories {
-    mavenCentral()
+ext {
+    flinkVersion = '1.18.1'
+    flinkConnectorKafkaVersion = '3.2.0-1.18'
 }
 
-dependencies {
-    testImplementation platform('org.junit:junit-bom:5.10.0')
-    testImplementation 'org.junit.jupiter:junit-jupiter'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+allprojects {
+    group = 'com.dgk'
+    version = '1.0.0'
+
+    repositories {
+        mavenCentral()
+    }
 }
 
-test {
-    useJUnitPlatform()
+subprojects {
+    apply plugin: 'java'
+
+    java {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
 }
