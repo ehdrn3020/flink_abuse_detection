@@ -1,4 +1,5 @@
 dependencies {
     compileOnly "org.apache.flink:flink-java:${rootProject.flinkVersion}"
     compileOnly "org.apache.flink:flink-streaming-java:${rootProject.flinkVersion}"
+    compileOnly 'org.slf4j:slf4j-api:1.7.36'
 }
