@@ -3,24 +3,19 @@ plugins {
     id 'com.gradleup.shadow'
 }
 
-dependencies {
-    implementation project(':session-common')
+group = 'org.main'
+version = '1.0.0'
 
+dependencies {
     compileOnly "org.apache.flink:flink-java:${rootProject.flinkVersion}"
     compileOnly "org.apache.flink:flink-streaming-java:${rootProject.flinkVersion}"
-    compileOnly "org.apache.flink:flink-clients:${rootProject.flinkVersion}"
-
+    compileOnly "org.apache.flink:flink-connector-files:${rootProject.flinkVersion}"
     implementation "org.apache.flink:flink-connector-kafka:${rootProject.flinkConnectorKafkaVersion}"
+    compileOnly 'org.slf4j:slf4j-api:1.7.36'
 }
 
 application {
-    mainClass = 'com.dgk.abuse.AbuseUsersDetectionJob'
-}
-
-jar {
-    manifest {
-        attributes 'Main-Class': application.mainClass.get()
-    }
+    mainClass = 'org.main.SessionKeyUnifier'
 }
 
 shadowJar {
